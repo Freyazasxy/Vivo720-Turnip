@@ -30,7 +30,7 @@ jobs:
       BUILD_VERSION: ${{ inputs.version }}
       BUILD_TARGET: android
       MESA_REF: ${{ inputs.mesa_ref }}
-      BUILD_VARIANTS: base
+      BUILD_VARIANTS: all
       ZIP_PREFIX: Vivo720-Turnip
       DRIVER_NAME: Vivo720-Turnip
       DRIVER_DESCRIPTION: Experimental Turnip driver for Adreno 720

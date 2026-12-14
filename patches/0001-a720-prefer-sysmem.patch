@@ -1,0 +1,16 @@
+diff --git a/src/freedreno/vulkan/tu_autotune.cc b/src/freedreno/vulkan/tu_autotune.cc
+index ce8927f..2e6e470 100644
+--- a/src/freedreno/vulkan/tu_autotune.cc
++++ b/src/freedreno/vulkan/tu_autotune.cc
+@@ -268,6 +268,11 @@ tu_autotune::get_env_config()
+    static config_t at_config;
+    std::call_once(once, [&] {
+       algorithm algo = algorithm::DEFAULT;
++
++      /* Vivo720-Turnip: prefer SYSMEM on Adreno 720. */
++      if (device->physical_device->dev_id.chip_id == 0x43020000 ||
++          device->physical_device->dev_id.chip_id == 0xffff43020000)
++         algo = algorithm::PREFER_SYSMEM;
+       const char *algo_str = os_get_option("TU_AUTOTUNE_ALGO");
+       std::string_view algo_strv;
+ 
